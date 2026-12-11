@@ -80,18 +80,68 @@ document.addEventListener('click', (event) => {
 });
 
 const dictionarySearch = document.querySelector('#dictionary-search');
-const dictionaryRows = document.querySelectorAll('.dict-table tbody tr');
+const dictionaryTable = document.querySelector('.dict-table');
 const dictionaryEmpty = document.querySelector('.dict-empty');
 
-if (dictionarySearch) {
-  dictionarySearch.addEventListener('input', () => {
-    const query = dictionarySearch.value.trim().toLowerCase();
-    let visibleCount = 0;
-    dictionaryRows.forEach((row) => {
-      const matches = row.textContent.toLowerCase().includes(query);
-      row.hidden = !matches;
-      if (matches) visibleCount += 1;
-    });
-    if (dictionaryEmpty) dictionaryEmpty.hidden = visibleCount !== 0;
+const applyDictionaryFilter = () => {
+  if (!dictionarySearch || !dictionaryTable) return;
+  const query = dictionarySearch.value.trim().toLowerCase();
+  let visibleCount = 0;
+  dictionaryTable.querySelectorAll('tbody tr').forEach((row) => {
+    const matches = row.textContent.toLowerCase().includes(query);
+    row.hidden = !matches;
+    if (matches) visibleCount += 1;
   });
+  if (dictionaryEmpty) dictionaryEmpty.hidden = visibleCount !== 0;
+};
+
+if (dictionarySearch) {
+  dictionarySearch.addEventListener('input', applyDictionaryFilter);
+}
+
+// 由 gundam-gcg-exporter 的 name_dictionary.xlsx 載入最新辭典；失敗時保留頁面內建的靜態表格。
+const DICTIONARY_XLSX_URL = 'https://raw.githubusercontent.com/teamkiller9999/gundam-gcg-exporter/master/muilt/name_dictionary.xlsx';
+
+if (dictionaryTable && typeof XLSX !== 'undefined') {
+  fetch(`${DICTIONARY_XLSX_URL}?t=${Date.now()}`, { cache: 'no-store' })
+    .then((response) => {
+      if (!response.ok) throw new Error('Unable to load dictionary');
+      return response.arrayBuffer();
+    })
+    .then((buffer) => {
+      const workbook = XLSX.read(buffer, { type: 'array' });
+      const sheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' })
+        .filter((row) => row.some((cell) => String(cell).trim() !== ''));
+      if (rows.length < 2) return;
+
+      const [headerRow, ...bodyRows] = rows;
+      const columnCount = headerRow.length;
+
+      const thead = document.createElement('thead');
+      const headTr = document.createElement('tr');
+      headerRow.forEach((cell) => {
+        const th = document.createElement('th');
+        th.textContent = String(cell).trim();
+        headTr.append(th);
+      });
+      thead.append(headTr);
+
+      const tbody = document.createElement('tbody');
+      bodyRows.forEach((row) => {
+        const tr = document.createElement('tr');
+        for (let i = 0; i < columnCount; i += 1) {
+          const td = document.createElement('td');
+          td.textContent = String(row[i] ?? '').trim();
+          tr.append(td);
+        }
+        tbody.append(tr);
+      });
+
+      dictionaryTable.replaceChildren(thead, tbody);
+      applyDictionaryFilter();
+    })
+    .catch(() => {
+      /* 載入失敗時沿用內建靜態表格 */
+    });
 }
