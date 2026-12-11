@@ -20,7 +20,7 @@ body{background:#2f2f2f;color:#f8fafc;font-family:'Noto Sans SC',sans-serif}
 .hero h1 em,h2 em{color:#a47518}
 .hero-description,.section-heading>p:last-child,.builder-copy>p:last-of-type{color:#cbd5e1}
 .button{border-radius:6px;gap:18px}
-.button-primary{background:#a47518;color:#fff}
+.button-primary{background:#007bff;color:#fff}
 .button-primary:hover{background:#2563eb}
 .button-quiet{border-color:#64748b;color:#e2e8f0}
 .hero-meta{color:#94a3b8;font-size:14px}
