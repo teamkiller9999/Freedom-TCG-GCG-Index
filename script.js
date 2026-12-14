@@ -99,49 +99,37 @@ if (dictionarySearch) {
   dictionarySearch.addEventListener('input', applyDictionaryFilter);
 }
 
-// 由 gundam-gcg-exporter 的 name_dictionary.xlsx 載入最新辭典；失敗時保留頁面內建的靜態表格。
-const DICTIONARY_XLSX_URL = 'https://raw.githubusercontent.com/teamkiller9999/gundam-gcg-exporter/master/muilt/name_dictionary.xlsx';
+// 由 FreedomGCG-Database (gh-pages) 的 trait.json 載入最新辭典資料。
+const DICTIONARY_JSON_URL = 'https://teamkiller9999.github.io/FreedomGCG-Database/JSON/trait.json';
+const DICTIONARY_COLUMNS = ['nature', 'zh-hk', 'zh-tw', 'zh-cn', 'jp', 'en', 'th'];
 
-if (dictionaryTable && typeof XLSX !== 'undefined') {
-  fetch(`${DICTIONARY_XLSX_URL}?t=${Date.now()}`, { cache: 'no-store' })
+if (dictionaryTable) {
+  fetch(`${DICTIONARY_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' })
     .then((response) => {
       if (!response.ok) throw new Error('Unable to load dictionary');
-      return response.arrayBuffer();
+      return response.json();
     })
-    .then((buffer) => {
-      const workbook = XLSX.read(buffer, { type: 'array' });
-      const sheet = workbook.Sheets[workbook.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' })
-        .filter((row) => row.some((cell) => String(cell).trim() !== ''));
-      if (rows.length < 2) return;
+    .then((entries) => {
+      if (!Array.isArray(entries) || entries.length === 0) throw new Error('Empty dictionary');
 
-      const [headerRow, ...bodyRows] = rows;
-      const columnCount = headerRow.length;
-
-      const thead = document.createElement('thead');
-      const headTr = document.createElement('tr');
-      headerRow.forEach((cell) => {
-        const th = document.createElement('th');
-        th.textContent = String(cell).trim();
-        headTr.append(th);
-      });
-      thead.append(headTr);
+      const sorted = [...entries].sort((a, b) =>
+        String(a.order ?? '').localeCompare(String(b.order ?? ''), undefined, { numeric: true }));
 
       const tbody = document.createElement('tbody');
-      bodyRows.forEach((row) => {
+      sorted.forEach((entry) => {
         const tr = document.createElement('tr');
-        for (let i = 0; i < columnCount; i += 1) {
+        DICTIONARY_COLUMNS.forEach((key) => {
           const td = document.createElement('td');
-          td.textContent = String(row[i] ?? '').trim();
+          td.textContent = String(entry[key] ?? '').trim();
           tr.append(td);
-        }
+        });
         tbody.append(tr);
       });
 
-      dictionaryTable.replaceChildren(thead, tbody);
+      dictionaryTable.querySelector('tbody').replaceWith(tbody);
       applyDictionaryFilter();
     })
     .catch(() => {
-      /* 載入失敗時沿用內建靜態表格 */
+      if (dictionaryEmpty) dictionaryEmpty.hidden = false;
     });
 }

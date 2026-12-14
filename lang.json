@@ -38,7 +38,7 @@
     "dictionaryDescription": "整理高達常見用語的繁體中文、香港中文、簡體中文、日本語、英文及泰文對照，方便跨語言交流與查找。",
     "dictionarySearchPlaceholder": "搜尋用語...",
     "dictionaryNoResults": "找不到符合的用語。",
-    "dictionaryColTerm": "用語",
+    "dictionaryColNature": "分類",
     "footer": "資料來自官方網站及網絡知識整理。歡迎轉載，但請註明出處。"
   },
   "zh-TW": {
@@ -80,7 +80,7 @@
     "dictionaryDescription": "整理高達常見用語的繁體中文、香港中文、簡體中文、日本語、英文及泰文對照，方便跨語言交流與查找。",
     "dictionarySearchPlaceholder": "搜尋用語...",
     "dictionaryNoResults": "找不到符合的用語。",
-    "dictionaryColTerm": "用語",
+    "dictionaryColNature": "分類",
     "footer": "資料來自官方網站及網絡搜集後整理。<br>歡迎轉載，請註明出處。"
   },
   "zh-CN": {
@@ -122,7 +122,7 @@
     "dictionaryDescription": "整理 GCG 常见用语的繁体中文、香港中文、简体中文、日语、英文及泰文对照，方便跨语言交流与查找。",
     "dictionarySearchPlaceholder": "搜索用语...",
     "dictionaryNoResults": "找不到符合的用语。",
-    "dictionaryColTerm": "用语",
+    "dictionaryColNature": "分类",
     "footer": "资料来自官方网站及网络搜集后整理。<br>欢迎转载，请注明出处。"
   },
   "ja": {
@@ -164,7 +164,7 @@
     "dictionaryDescription": "ガンダム でよく使われる用語を繁体字中国語・香港中国語・簡体字中国語・日本語・英語・タイ語で対照して整理しています。",
     "dictionarySearchPlaceholder": "用語を検索...",
     "dictionaryNoResults": "該当する用語が見つかりません。",
-    "dictionaryColTerm": "用語",
+    "dictionaryColNature": "分類",
     "footer": "公式サイトおよびウェブ上の情報を整理して掲載しています。<br>転載の際は出典を明記してください。"
   },
   "en": {
@@ -206,7 +206,7 @@
     "dictionaryDescription": "Common Gundam terms mapped across Traditional Chinese, Hong Kong Chinese, Simplified Chinese, Japanese, English, and Thai for quick reference.",
     "dictionarySearchPlaceholder": "Search terms...",
     "dictionaryNoResults": "No matching terms found.",
-    "dictionaryColTerm": "Term",
+    "dictionaryColNature": "Category",
     "footer": "Information is compiled from official sites and online sources.<br>Please credit the source when republishing."
   },
   "th": {
@@ -248,7 +248,7 @@
     "dictionaryDescription": "รวบรวมคำศัพท์ที่ใช้บ่อยใน กันดั้ม เทียบระหว่างจีนตัวเต็ม จีนฮ่องกง จีนตัวย่อ ญี่ปุ่น อังกฤษ และไทย เพื่อการค้นหาและสื่อสารข้ามภาษา",
     "dictionarySearchPlaceholder": "ค้นหาคำศัพท์...",
     "dictionaryNoResults": "ไม่พบคำศัพท์ที่ตรงกัน",
-    "dictionaryColTerm": "คำศัพท์",
+    "dictionaryColNature": "หมวดหมู่",
     "footer": "ข้อมูลรวบรวมจากเว็บไซต์ทางการและแหล่งข้อมูลออนไลน์<br>กรุณาระบุแหล่งที่มาเมื่อเผยแพร่ต่อ"
   }
 }
