@@ -39,7 +39,9 @@
     "dictionarySearchPlaceholder": "搜尋用語...",
     "dictionaryNoResults": "找不到符合的用語。",
     "dictionaryColNature": "分類",
-    "footer": "資料來自官方網站及網絡知識整理。歡迎轉載，但請註明出處。"
+    "dictionaryLoadMore": "載入更多",
+    "dictionaryLoadAll": "載入全部",
+    "footer": "資料來自官方網站及網絡知識整理，歡迎轉載，但請註明出處。"
   },
   "zh-TW": {
     "label": "繁體中文",
@@ -81,6 +83,8 @@
     "dictionarySearchPlaceholder": "搜尋用語...",
     "dictionaryNoResults": "找不到符合的用語。",
     "dictionaryColNature": "分類",
+    "dictionaryLoadMore": "載入更多",
+    "dictionaryLoadAll": "載入全部",
     "footer": "資料來自官方網站及網絡搜集後整理。<br>歡迎轉載，請註明出處。"
   },
   "zh-CN": {
@@ -123,6 +127,8 @@
     "dictionarySearchPlaceholder": "搜索用语...",
     "dictionaryNoResults": "找不到符合的用语。",
     "dictionaryColNature": "分类",
+    "dictionaryLoadMore": "加载更多",
+    "dictionaryLoadAll": "加载全部",
     "footer": "资料来自官方网站及网络搜集后整理。<br>欢迎转载，请注明出处。"
   },
   "ja": {
@@ -165,6 +171,8 @@
     "dictionarySearchPlaceholder": "用語を検索...",
     "dictionaryNoResults": "該当する用語が見つかりません。",
     "dictionaryColNature": "分類",
+    "dictionaryLoadMore": "さらに読み込む",
+    "dictionaryLoadAll": "すべて読み込む",
     "footer": "公式サイトおよびウェブ上の情報を整理して掲載しています。<br>転載の際は出典を明記してください。"
   },
   "en": {
@@ -207,6 +215,8 @@
     "dictionarySearchPlaceholder": "Search terms...",
     "dictionaryNoResults": "No matching terms found.",
     "dictionaryColNature": "Category",
+    "dictionaryLoadMore": "Load More",
+    "dictionaryLoadAll": "Load All",
     "footer": "Information is compiled from official sites and online sources.<br>Please credit the source when republishing."
   },
   "th": {
@@ -249,6 +259,8 @@
     "dictionarySearchPlaceholder": "ค้นหาคำศัพท์...",
     "dictionaryNoResults": "ไม่พบคำศัพท์ที่ตรงกัน",
     "dictionaryColNature": "หมวดหมู่",
+    "dictionaryLoadMore": "โหลดเพิ่มเติม",
+    "dictionaryLoadAll": "โหลดทั้งหมด",
     "footer": "ข้อมูลรวบรวมจากเว็บไซต์ทางการและแหล่งข้อมูลออนไลน์<br>กรุณาระบุแหล่งที่มาเมื่อเผยแพร่ต่อ"
   }
 }

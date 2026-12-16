@@ -59,9 +59,13 @@ body{background:#2f2f2f;color:#f8fafc;font-family:'Noto Sans SC',sans-serif}
 .dict-search input::placeholder{color:#94a3b8}
 .dict-table-wrap{overflow-x:auto;border:1px solid #475569;border-radius:8px}
 .dict-table{width:100%;border-collapse:collapse;font-size:14px}
-.dict-table th,.dict-table td{padding:14px 18px;text-align:left;border-bottom:1px solid #475569;white-space:nowrap}
-.dict-table th{background:#1f2937;color:#94a3b8;font:700 12px 'Noto Sans SC',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.dict-table th,.dict-table td{padding:14px 18px;text-align:left;border-bottom:1px solid #475569;vertical-align:top;min-width:96px}
+.dict-table th{background:#1f2937;color:#94a3b8;font:700 12px 'Noto Sans SC',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .dict-table tbody tr:last-child td{border-bottom:none}
 .dict-table tbody tr:hover{background:#1f2937}
 .dict-empty{padding:24px 0;color:#94a3b8}
+.dict-load-actions{display:flex;gap:12px;justify-content:center;padding:16px;border-top:1px solid #475569}
+.dict-load-actions[hidden]{display:none}
+.dict-load-btn{padding:10px 18px;background:#1f2937;border:1px solid #475569;border-radius:6px;color:#e5e7eb;font:700 13px 'Noto Sans SC',sans-serif;cursor:pointer}
+.dict-load-btn:hover{background:#334155}
 @media(max-width:760px){.dict-table th,.dict-table td{padding:10px 12px;font-size:13px}}
